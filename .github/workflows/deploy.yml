@@ -5,6 +5,8 @@ on:
     branches:
       - source
   workflow_dispatch:
+  schedule:
+    - cron: '17 5,17 * * *' # twice a day, to pick up new newsletter posts
 
 permissions:
   contents: read
@@ -33,6 +35,9 @@ jobs:
         with:
           hugo-version: '0.68.3'
           extended: true
+
+      - name: Get newsletter posts
+        run: python3 scripts/newsletter.py
 
       - name: Build
         env:

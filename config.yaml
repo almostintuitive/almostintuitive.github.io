@@ -10,6 +10,7 @@ params:
   description: Engineer, quant and founder. Co-founder of leader0, the open-source leaderless message broker.
   images: [/og.jpg]
   email: mark.szulyovszky@gmail.com
+  newsletter: https://letthemcrash.substack.com
   linkedin: https://www.linkedin.com/in/almostintuitive/
   github: https://github.com/almostintuitive
 

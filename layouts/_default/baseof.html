@@ -14,11 +14,12 @@
 <link rel="preload" href="/fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script src="/kepler.js" defer></script>
+{{ block "head" . }}{{ end }}
 </head>
 <body class="{{ if .IsHome }}home{{ else }}{{ partial "face.html" . }}{{ end }}">
 {{ block "main" . }}{{ end }}
 <footer>
-<p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> <a href="{{ site.Params.linkedin }}">LinkedIn</a> <a href="{{ site.Params.github }}">GitHub</a> <a href="/index.xml">RSS</a></p>
+<p><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> <a href="{{ site.Params.newsletter }}">Let Them Crash</a> <a href="{{ site.Params.linkedin }}">LinkedIn</a> <a href="{{ site.Params.github }}">GitHub</a> <a href="/index.xml">RSS</a></p>
 <canvas data-kepler="dome" aria-hidden="true"></canvas>
 </footer>
 </body>

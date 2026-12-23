@@ -4,8 +4,9 @@
 <div class="txt">{{ partial "top.html" . }}<div><h1>{{ if eq .RelPermalink "/docs/" }}All writing{{ else }}{{ .Title }}{{ end }}</h1>{{ .Content }}</div></div>
 </header>
 <main class="index">
-{{- if eq .RelPermalink "/docs/" }}{{ partial "posts.html" site.RegularPages.ByDate.Reverse }}
+{{- if eq .RelPermalink "/docs/" }}{{ $old := (site.GetPage "/docs/archived-posts").RegularPages }}{{ partial "posts.html" (complement $old site.RegularPages).ByDate.Reverse }}
 {{- else if eq .Kind "taxonomyTerm" }}<ul class="posts">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
 {{- else }}{{ partial "posts.html" .RegularPages.ByDate.Reverse }}{{ end }}
 </main>
+{{ if eq .RelPermalink "/docs/" }}{{ partial "archive.html" . }}{{ end }}
 {{ end }}

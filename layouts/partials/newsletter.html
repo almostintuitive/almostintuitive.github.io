@@ -1,0 +1,8 @@
+{{- range first 1 site.Data.newsletter.posts }}
+<section class="latest">
+<p>Latest from my newsletter, <a href="{{ site.Params.newsletter }}">Let Them Crash</a></p>
+<h2><a href="{{ .url }}">{{ .title }}</a></h2>
+<p>{{ .summary }}</p>
+<p><time datetime="{{ dateFormat "2006-01-02" .date }}">{{ dateFormat "2 January 2006" .date }}</time></p>
+</section>
+{{- end }}

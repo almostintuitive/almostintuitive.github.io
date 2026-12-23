@@ -1,0 +1,6 @@
+{{- $posts := (site.GetPage "/docs/archived-posts").RegularPages.ByDate.Reverse -}}
+<details class="fold archive">
+<summary><h2>From the archive</h2><span class="shut">Show {{ len $posts }} posts</span><span class="open">Hide posts</span>
+<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffc9ae" d="M50 50 6.700 25 50 0l43.300 25z"/><path fill="#f0502a" d="M50 50 93.300 25v50L50 100z"/><path fill="#fff" d="M50 50v50L6.700 75V25z"/></svg></summary>
+{{ partial "posts.html" $posts }}
+</details>

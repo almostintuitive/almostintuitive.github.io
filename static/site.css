@@ -25,13 +25,28 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .hero h1{font-size:clamp(44px,5.1vw,88px);line-height:.96;letter-spacing:-.04em}
 .hero p{font-size:20px;line-height:1.42;max-width:22em}
 
-.faces{display:grid;grid-template-columns:repeat(3,1fr)}
-.faces section{background:var(--ground);color:var(--on,var(--ink));padding:56px var(--pad) 88px;min-height:560px}
+.latest{background:var(--navy);color:#fff;padding:72px var(--pad) 76px;font-size:20px}
+.latest h2{font-size:clamp(32px,4.6vw,76px);line-height:1.02;letter-spacing:-.04em;max-width:16em;margin:24px 0 28px}
+.latest h2 a{text-decoration:none}.latest h2 a:hover{text-decoration:underline;text-decoration-thickness:.06em}
+.latest h2+p{max-width:32em}.latest time{display:block;margin-top:14px;color:#a9daf2}
+
+.faces{display:grid;grid-template-columns:repeat(2,1fr)}
+.faces section{background:var(--ground);color:var(--on,var(--ink));padding:56px var(--pad) 72px;min-height:420px}
 .faces h2{font-size:32px;margin-bottom:32px}
 .faces h2 a,.posts a,nav a{text-decoration:none}
 .faces h2 a:hover,.posts a:hover,nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .posts li{padding:10px 0;font-size:19px;line-height:1.3;font-weight:600}
 .posts time{display:block;font-weight:400;font-size:16px}
+.fold{background:var(--ground);color:var(--on)}
+.fold summary{display:flex;align-items:center;gap:20px 28px;padding:36px var(--pad);cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.fold summary:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.fold span{white-space:nowrap}
+.fold h2{font-size:32px;margin-right:auto}.fold svg{width:44px;height:44px;flex:none;transition:transform .5s}
+.fold[open] svg{transform:rotate(180deg)}.fold[open] .shut,.fold:not([open]) .open{display:none}
+.fold .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--pad);padding:4px var(--pad) 64px}
+@media(prefers-reduced-motion:reduce){.fold svg{transition:none}}
 .past{padding:120px var(--pad);font-size:clamp(26px,3vw,46px);line-height:1.16;letter-spacing:-.025em;font-weight:600;max-width:24em}
 
 .lead{min-height:min(68vh,620px);display:grid}
@@ -68,5 +83,5 @@ footer canvas{height:clamp(150px,22vw,340px)}
 .past{padding-block:72px}
 .lead{display:block;min-height:0}.lead canvas{position:relative;height:46vw}.lead .txt{width:auto;height:auto;gap:40px;padding-top:24px}
 article{padding-block:48px 64px;font-size:18px}article h1,article h2{font-size:28px}article blockquote{font-size:23px}article pre{padding:18px;font-size:16px}
-aside .posts,.index .posts{grid-template-columns:1fr}aside{padding-top:48px}.index{padding-block:40px 56px}.index .posts li{font-size:20px}
+aside .posts,.index .posts,.fold .posts{grid-template-columns:1fr}.fold summary{gap:14px;padding-block:28px}.fold h2{font-size:22px}.latest{padding-block:48px 52px;font-size:18px}aside{padding-top:48px}.index{padding-block:40px 56px}.index .posts li{font-size:20px}
 }

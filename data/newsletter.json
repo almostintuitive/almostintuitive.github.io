@@ -1,0 +1,25 @@
+{
+  "posts": [
+    {
+      "title": "Did Jeff Bezos ever send the famous “API mandate”?",
+      "url": "https://letthemcrash.substack.com/p/did-jeff-bezos-ever-send-the-famous",
+      "summary": "If you have argued about service boundaries for long enough, somebody has probably brought this up, at least as a joke:",
+      "date": "2026-12-22T17:19:43+00:00",
+      "image": "https://substack-post-media.s3.amazonaws.com/public/images/e1136ff7-c343-4d29-b8f2-73045579c13c_1200x630.png"
+    },
+    {
+      "title": "#1: Nobody promises they won’t exceed 99.99% uptime, or should they?",
+      "url": "https://letthemcrash.substack.com/p/1-nobody-promises-they-wont-exceed",
+      "summary": "There ought to be very few services that give you an upper bound of reliability, right?",
+      "date": "2026-12-18T10:49:04+00:00",
+      "image": "https://substackcdn.com/image/fetch/$s_!p7vE!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faac905ad-c13e-4ecd-9f5b-115c5b5c59d4_1200x630.png"
+    },
+    {
+      "title": "Introduction",
+      "url": "https://letthemcrash.substack.com/p/intro-to-let-it-crash",
+      "summary": "Like a lot of you, I’ve been building software for the last 15 years.",
+      "date": "2026-12-15T16:32:33+00:00",
+      "image": "https://substackcdn.com/image/fetch/$s_!1KIB!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F144f7202-94c0-4fb0-91fd-68b81a8aa883_198x198.png"
+    }
+  ]
+}
