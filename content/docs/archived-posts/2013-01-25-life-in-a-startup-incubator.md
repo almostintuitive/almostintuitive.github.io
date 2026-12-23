@@ -67,4 +67,4 @@ If you have an opportunity, seize it. Change whatever you need to change, don't 
 
 So we spent 3 months doing - most of the time - things we had not done before. And the beauty of it is that you can’t prepare for it in advance... Problems come up, you have to learn how to solve them in a really short period of time and put your fresh knowledge into action like 5 minutes later. If you like these sort of things, you will be in the right place!
 
-You should also read [this]("http://www.quora.com/500-Startups/What-is-it-like-being-in-500-Startups") thread on Quora, it’s funny as hell.
+You should also read [this](http://www.quora.com/500-Startups/What-is-it-like-being-in-500-Startups) thread on Quora, it’s funny as hell.
