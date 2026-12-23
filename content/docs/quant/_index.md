@@ -1,7 +1,4 @@
 ---
-title: "(Quantitative) Finance / Investment"
-bookCollapseSection: true
+title: "Markets"
 weight: 200
 ---
-
-# (Quantitative) Finance / Investment

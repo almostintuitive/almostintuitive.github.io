@@ -1,7 +1,4 @@
 ---
 title: "Data"
-bookCollapseSection: true
-weight: 100
+weight: 300
 ---
-
-# Technical

@@ -1,0 +1,2 @@
+{{- /* Archived posts carry their year in the title, and it is more reliable than their date. */ -}}
+{{- with findRE "^\\d{4}" .Title }}{{ index . 0 }}{{ else }}{{ .Date.Format "2006" }}{{ end -}}

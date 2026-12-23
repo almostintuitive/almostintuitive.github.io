@@ -1,7 +1,4 @@
 ---
-title: "Technical"
-bookCollapseSection: true
+title: "Software"
 weight: 100
 ---
-
-# Technical

@@ -1,0 +1,72 @@
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";src:url(/fonts/albert-sans-latin-ext-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+
+/* Sky, then the three visible faces of a cube. The same values are in kepler.js. */
+:root{--sky:#a9daf2;--light:#ffc9ae;--mid:#f0502a;--dark:#8e1530;--navy:#16255e;--ink:#2a0a12;--pad:44px;color-scheme:light}
+.home,.sky{--ground:var(--sky)}.software{--ground:var(--light)}.markets{--ground:var(--mid);--on:#1f0408}.archive{--ground:var(--dark);--on:#fff}
+
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 "Albert Sans",sans-serif;background:var(--sky);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+canvas{display:block;width:100%;height:100%}
+ul{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+p{text-wrap:pretty}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+.txt{position:relative;height:100%;padding:var(--pad);display:flex;flex-direction:column;pointer-events:none}
+.txt a{pointer-events:auto}
+.hero,.lead{position:relative;overflow:hidden;background:var(--ground);color:var(--on,var(--ink))}
+.hero canvas,.lead canvas{position:absolute;inset:0}
+.hero{height:100vh;height:100svh;min-height:640px}
+.hero .txt{width:min(41%,640px);justify-content:flex-end;gap:28px}
+.hero h1{font-size:clamp(44px,5.1vw,88px);line-height:.96;letter-spacing:-.04em}
+.hero p{font-size:20px;line-height:1.42;max-width:22em}
+
+.faces{display:grid;grid-template-columns:repeat(3,1fr)}
+.faces section{background:var(--ground);color:var(--on,var(--ink));padding:56px var(--pad) 88px;min-height:560px}
+.faces h2{font-size:32px;margin-bottom:32px}
+.faces h2 a,.posts a,nav a{text-decoration:none}
+.faces h2 a:hover,.posts a:hover,nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.posts li{padding:10px 0;font-size:19px;line-height:1.3;font-weight:600}
+.posts time{display:block;font-weight:400;font-size:16px}
+.past{padding:120px var(--pad);font-size:clamp(26px,3vw,46px);line-height:1.16;letter-spacing:-.025em;font-weight:600;max-width:24em}
+
+.lead{min-height:min(68vh,620px);display:grid}
+.lead .txt{width:min(60%,900px);justify-content:space-between;gap:72px}
+.lead h1{font-size:clamp(38px,4.6vw,76px);line-height:1;letter-spacing:-.04em;overflow-wrap:break-word}
+.lead h1+p,.lead h1+time{margin-top:20px;max-width:28em}
+nav{display:flex;flex-wrap:wrap;gap:4px 28px}nav a:first-child{font-weight:700}
+main:not(:has(.faces)){background:#fff}
+
+article{max-width:calc(42em + var(--pad)*2);padding:88px var(--pad) 96px;font-size:20px;line-height:1.6;overflow-wrap:break-word}
+article>*+*{margin-top:1.15em}
+article h1,article h2{font-size:34px;margin-top:1.9em}article h3,article h4{font-size:25px;margin-top:1.8em}
+article ul,article ol{padding-left:1.3em}article ul{list-style:disc}article li+li{margin-top:.4em}
+article img{display:block;max-width:100%;height:auto}
+article blockquote{font-size:27px;line-height:1.3;font-weight:600;letter-spacing:-.015em;color:var(--dark);margin-bottom:1.15em}
+article blockquote *+*{margin-top:.6em}
+article hr{border:0;height:0;margin:2.4em 0}
+article code{font:.86em/1.55 ui-monospace,Menlo,Consolas,monospace;background:#e4f3fb;padding:.1em .3em}
+article pre{background:var(--navy)!important;color:#fff;padding:24px;overflow-x:auto;font-size:18px}
+article pre code{background:none;padding:0}
+article table{display:block;overflow-x:auto;border-collapse:collapse}article th,article td{text-align:left;padding:8px 24px 8px 0;vertical-align:top}
+aside{background:var(--sky);padding:72px var(--pad) 48px}aside h2{font-size:32px;margin-bottom:24px}
+aside .posts,.index .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 var(--pad)}
+.index{padding:64px var(--pad) 96px}.index .posts li{font-size:24px;letter-spacing:-.015em;padding:14px 0}
+
+footer{background:var(--sky);padding-top:64px}
+footer p{display:flex;flex-wrap:wrap;gap:10px 36px;padding:0 var(--pad) 56px}
+footer canvas{height:clamp(150px,22vw,340px)}
+
+@media(max-width:760px){
+:root{--pad:20px}
+.hero{height:auto;min-height:0}.hero canvas{position:relative;height:96vw}.hero .txt{width:auto;height:auto;padding-top:0}
+.faces{grid-template-columns:1fr}.faces section{padding-block:40px;min-height:0}
+.past{padding-block:72px}
+.lead{display:block;min-height:0}.lead canvas{position:relative;height:46vw}.lead .txt{width:auto;height:auto;gap:40px;padding-top:24px}
+article{padding-block:48px 64px;font-size:18px}article h1,article h2{font-size:28px}article blockquote{font-size:23px}article pre{padding:18px;font-size:16px}
+aside .posts,.index .posts{grid-template-columns:1fr}aside{padding-top:48px}.index{padding-block:40px 56px}.index .posts li{font-size:20px}
+}

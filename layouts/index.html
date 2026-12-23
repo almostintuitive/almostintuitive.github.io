@@ -1,0 +1,17 @@
+{{ define "main" }}
+<header class="hero">
+<canvas data-kepler="hero" aria-hidden="true"></canvas>
+<div class="txt"><h1>{{ .Title }}</h1><p>{{ .Params.intro | markdownify }}</p></div>
+</header>
+<main>
+{{- $software := (site.GetPage "/docs/technical").RegularPages }}
+{{- $markets := union (site.GetPage "/docs/quant").RegularPages (site.GetPage "/docs/data").RegularPages }}
+{{- $archive := (site.GetPage "/docs/archived-posts").RegularPages }}
+<div class="faces">
+<section class="software"><h2><a href="/docs/technical/">Software</a></h2>{{ partial "posts.html" $software.ByDate.Reverse }}</section>
+<section class="markets"><h2><a href="/docs/quant/">Markets</a> and <a href="/docs/data/">data</a></h2>{{ partial "posts.html" $markets.ByDate.Reverse }}</section>
+<section class="archive"><h2><a href="/docs/archived-posts/">From the archive</a></h2>{{ partial "posts.html" $archive.ByDate.Reverse }}</section>
+</div>
+<div class="past">{{ .Content }}</div>
+</main>
+{{ end }}
