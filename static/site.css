@@ -30,13 +30,13 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .latest h2 a{text-decoration:none}.latest h2 a:hover{text-decoration:underline;text-decoration-thickness:.06em}
 .latest h2+p{max-width:32em}.latest time{display:block;margin-top:14px;color:#a9daf2}
 
-.faces{display:grid;grid-template-columns:repeat(2,1fr)}
-.faces section{background:var(--ground);color:var(--on,var(--ink));padding:56px var(--pad) 72px;min-height:420px}
-.faces h2{font-size:32px;margin-bottom:32px}
-.faces h2 a,.posts a,nav a{text-decoration:none}
-.faces h2 a:hover,.posts a:hover,nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.thoughts h2 a,.posts a,nav a{text-decoration:none}
+.thoughts h2 a:hover,.posts a:hover,nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 .posts li{padding:10px 0;font-size:19px;line-height:1.3;font-weight:600}
 .posts time{display:block;font-weight:400;font-size:16px}
+.thoughts{background:var(--ground);padding:64px var(--pad) 72px}
+.thoughts h2{font-size:32px;margin-bottom:28px}
+.thoughts .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px var(--pad)}.thoughts .posts li{font-size:24px;line-height:1.2;letter-spacing:-.015em}.thoughts .posts time{margin-top:8px;letter-spacing:0}
 .fold{background:var(--ground);color:var(--on)}
 .fold summary{display:flex;align-items:center;gap:20px 28px;padding:36px var(--pad);cursor:pointer;list-style:none}
 .fold summary::-webkit-details-marker{display:none}
@@ -64,7 +64,7 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .lead h1{font-size:clamp(38px,4.6vw,76px);line-height:1;letter-spacing:-.04em;overflow-wrap:break-word}
 .lead h1+p,.lead h1+time{margin-top:20px;max-width:28em}
 nav{display:flex;flex-wrap:wrap;gap:4px 28px}nav a:first-child{font-weight:700}
-main:not(:has(.faces)){background:#fff}
+main:not(:has(.thoughts)){background:#fff}
 
 article{max-width:calc(42em + var(--pad)*2);padding:88px var(--pad) 96px;font-size:20px;line-height:1.6;overflow-wrap:break-word}
 article>*+*{margin-top:1.15em}
@@ -89,7 +89,7 @@ footer canvas{height:clamp(150px,22vw,340px)}
 @media(max-width:760px){
 :root{--pad:20px}
 .hero{height:auto;min-height:0}.hero canvas{position:relative;height:96vw}.hero .txt{width:auto;height:auto;padding-top:0}
-.faces{grid-template-columns:1fr}.faces section{padding-block:40px;min-height:0}
+.thoughts{padding-block:40px}.thoughts .posts{grid-template-columns:1fr}.thoughts .posts li{font-size:19px}
 .past{padding-block:72px}.about .graph{padding-inline:12px}
 .lead{display:block;min-height:0}.lead canvas{position:relative;height:46vw}.lead .txt{width:auto;height:auto;gap:40px;padding-top:24px}
 article{padding-block:48px 64px;font-size:18px}article h1,article h2{font-size:28px}article blockquote{font-size:23px}article pre{padding:18px;font-size:16px}

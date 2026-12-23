@@ -4,13 +4,8 @@
 <div class="txt"><h1>{{ .Title }}</h1><p>{{ .Params.intro | markdownify }}</p></div>
 </header>
 <main>
-{{- $software := (site.GetPage "/docs/technical").RegularPages }}
-{{- $markets := union (site.GetPage "/docs/quant").RegularPages (site.GetPage "/docs/data").RegularPages }}
 {{ partial "newsletter.html" . }}
-<div class="faces">
-<section class="software"><h2><a href="/docs/technical/">Software</a></h2>{{ partial "posts.html" $software.ByDate.Reverse }}</section>
-<section class="markets"><h2><a href="/docs/quant/">Markets</a> and <a href="/docs/data/">data</a></h2>{{ partial "posts.html" $markets.ByDate.Reverse }}</section>
-</div>
+{{ with site.GetPage "/docs/technical" }}<section class="thoughts software"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ partial "posts.html" .RegularPages.ByDate.Reverse }}</section>{{ end }}
 {{ partial "archive.html" . }}
 <p class="past">{{ .Params.now | markdownify }}</p>
 <div class="about">{{ .Content }}</div>

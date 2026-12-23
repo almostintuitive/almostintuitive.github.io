@@ -66,7 +66,7 @@ stateDiagram-v2
 
 _(Ok, I hope you didn't expect a graph, and I surprised you!)_
 
-I have a more formal intro I'll copy over from my Linkedin. I know it's a horrible place, but in my field, there's no other option. I mostly post on quant finance related content, no AI slop, but some promotion of our data products: [Add me there](https://www.linkedin.com/in/almostintuitive/)
+I have a more formal intro I'll copy over from my Linkedin. I know it's a horrible place, but in my field, there's no other option. [Add me there](https://www.linkedin.com/in/almostintuitive/)
 
 *I'm a co-founder, engineer, quant researcher, exited founder. Despite what that first sentence suggests, I consider myself fairly low-key and humble.*
 
