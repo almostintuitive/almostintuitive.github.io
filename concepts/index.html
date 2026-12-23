@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ten op-art homepages</title>
+<meta name="claude:search" content="Ten working homepage concepts for a personal website, each built on a different large op-art motif in the spirit of Victor Vasarely. Browse the grid of previews, open one full size, and step through them with previous and next.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}:root{color-scheme:light}body{font:400 17px/1.45 "Host Grotesk",sans-serif;background:#fff;color:#000}
+#grid{padding:32px 32px 80px}h1{font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em;font-weight:500}header p{margin:16px 0 48px;max-width:36em}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 28px}.g a{color:inherit;text-decoration:none}img{display:block;width:100%;height:auto}
+h2{font-size:24px;font-weight:500;letter-spacing:-.02em;margin:14px 0 4px}.g a:hover h2{text-decoration:underline}.g p{max-width:32em}
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}#view[hidden],#grid[hidden]{display:none}iframe{flex:1;width:100%;border:0}
+nav{display:flex;align-items:center;gap:4px;padding:0 10px;height:52px}button,select{font:inherit;font-size:16px;color:#000;background:none;border:0;height:44px;padding:0 12px;cursor:pointer}button:hover{text-decoration:underline}
+select{margin-right:auto;font-weight:500}:focus-visible{outline:2px solid #000;outline-offset:-2px}
+@media(max-width:640px){#grid{padding:24px 16px 56px}.g{grid-template-columns:minmax(0,1fr);gap:40px}nav{gap:0;padding:0 2px}button,select{padding:0 9px}}
+</style>
+</head>
+<body>
+<div id="grid"><header><h1>Ten op-art homepages</h1><p>All ten are working pages with your own words and posts. Open one, move the pointer across it, then scroll.</p></header><main class="g"><a href="#swell"><img src="thumbs/swell.jpg" width="1120" height="700" alt="Homepage concept: Swell"><h2>Swell</h2><p>A chequerboard grows out of blank paper and inflates into a sphere that follows the pointer. Strictly black and white.</p></a><a href="#alphabet"><img src="thumbs/alphabet.jpg" width="1120" height="700" alt="Homepage concept: Alphabet"><h2>Alphabet</h2><p>A wall of coloured tiles, each a shape in a square. Every post you write gets its own sign from the same set.</p></a><a href="#relief"><img src="thumbs/relief.jpg" width="1120" height="700" alt="Homepage concept: Relief"><h2>Relief</h2><p>Your name is never drawn. It appears only where flat white lines are pushed up off the blue.</p></a><a href="#kepler"><img src="thumbs/kepler.jpg" width="1120" height="700" alt="Homepage concept: Kepler"><h2>Kepler</h2><p>Cubes that read as hollow or solid, and flip as you pass. The three colours of a cube become the three writing columns.</p></a><a href="#passage"><img src="thumbs/passage.jpg" width="1120" height="700" alt="Homepage concept: Passage" loading=lazy><h2>Passage</h2><p>Nested squares you travel into. Each scroll lands in a room: leader0, Aperiodic, Drops, writing.</p></a><a href="#fold"><img src="thumbs/fold.jpg" width="1120" height="700" alt="Homepage concept: Fold" loading=lazy><h2>Fold</h2><p>Sheets of black dots roll away over an edge and leave a clean yellow band for the words.</p></a><a href="#interference"><img src="thumbs/interference.jpg" width="1120" height="700" alt="Homepage concept: Interference" loading=lazy><h2>Interference</h2><p>Two sets of plain rings. The rays between them exist only in your eye, and swing as you move.</p></a><a href="#negative"><img src="thumbs/negative.jpg" width="1120" height="700" alt="Homepage concept: Negative" loading=lazy><h2>Negative</h2><p>Bars, a disc and your full name each invert whatever is beneath them. On a phone the poster turns on its side.</p></a><a href="#surface"><img src="thumbs/surface.jpg" width="1120" height="700" alt="Homepage concept: Surface" loading=lazy><h2>Surface</h2><p>A chequered plane pushed up like a volatility surface, under a flat lilac sky.</p></a><a href="#torsion"><img src="thumbs/torsion.jpg" width="1120" height="700" alt="Homepage concept: Torsion" loading=lazy><h2>Torsion</h2><p>A twisting silver vortex beside a complete index. The whole site fits one screen, with no scrolling on desktop.</p></a></main></div>
+<div id="view" hidden><nav><button id="all">All ten</button><select id="pick" aria-label="Concept"><option value="swell">Swell</option><option value="alphabet">Alphabet</option><option value="relief">Relief</option><option value="kepler">Kepler</option><option value="passage">Passage</option><option value="fold">Fold</option><option value="interference">Interference</option><option value="negative">Negative</option><option value="surface">Surface</option><option value="torsion">Torsion</option></select><button id="prev">Previous</button><button id="next">Next</button></nav><iframe id="f" title="Homepage concept"></iframe></div>
+<script>
+{
+  const $ = id => document.getElementById(id), names = [...$('pick').options].map(o => o.value);
+  let at = -1, top = 0;
+  const show = () => {
+    const i = names.indexOf(location.hash.slice(1));
+    if (at < 0 && i >= 0) top = scrollY;
+    $('grid').hidden = i >= 0; $('view').hidden = i < 0;
+    if (i < 0) { $('f').removeAttribute('src'); if (at >= 0) scrollTo(0, top); }
+    else if (i !== at) { $('pick').value = names[i]; const n = $('f').cloneNode(); n.src = names[i] + '.html'; $('f').replaceWith(n); }
+    at = i;
+  };
+  const go = d => { location.hash = names[(at + d + names.length) % names.length]; };
+  $('all').onclick = () => { location.hash = 'all'; };
+  $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+  $('pick').onchange = e => { location.hash = e.target.value; };
+  addEventListener('keydown', e => { if (at < 0 || e.target.tagName === 'SELECT') return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'Escape') location.hash = 'all'; });
+  addEventListener('hashchange', show); show();
+}
+</script>
+</body>
+</html>
