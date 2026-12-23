@@ -51,12 +51,11 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 .about{padding:0 var(--pad) 72px;font-size:20px;line-height:1.55}
 .about>*{max-width:36em}.about>*+*{margin-top:1.1em}
-.about h2{font-size:32px;margin-top:1.8em}.about>h2:first-child{margin-top:0}
 .about .graph{max-width:none;margin:48px calc(var(--pad)*-1);padding:48px var(--pad);background:#fff;overflow-x:auto;min-height:420px}
 .graph pre{margin:0;visibility:hidden}.graph pre[data-processed]{visibility:visible}
 .graph svg{display:block;max-width:100%;height:auto;margin:0 auto}
 @media(min-width:1100px){
-.about{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(29,auto) 1fr;column-gap:var(--pad);padding-bottom:0;margin-bottom:0}
+.about{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(29,auto) 1fr;column-gap:var(--pad);padding-bottom:0;font-size:clamp(20px,1.75vw,27px);line-height:1.5}
 .about>*{grid-column:1}.about .graph{grid-column:2;grid-row:1/span 30;margin:0 calc(var(--pad)*-1) 0 0}
 }
 

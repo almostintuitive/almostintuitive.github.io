@@ -4,18 +4,6 @@ intro: Engineer, quant and founder. My latest is [leader0](https://leader0.com),
 now: Also building [Aperiodic](https://aperiodic.io), a real-time intelligence platform for crypto. Previously co-founded Drops, bootstrapped to 25 million users and sold to Kahoot in 2020.
 ---
 
-## What's this?
-
-It's a sort of personal (and public) wiki with random thoughts with various levels of quality and elaborateness.
-
-It's my alternative to a blog: I always struggled with publishing "production-ready" blog posts vs the number of drafts I have. Some were too short for a standalone post. Some, I was too lazy to research in-depth. Nevertheless, chronological order is definitely inappropriate for most of the content of what I have here!
-
-A wiki is my way to break this deadlock - to end up publishing more, and worry less about it.
-It's here for your entertainment, and for me, for reference.
-
-
-## Me
-
 If we were to meet in person, I'd be more like: [what do you do?](mailto:mark.szulyovszky@gmail.com)
 
 But fine, let me show you this graph approximately describing my life / career so far:
@@ -70,15 +58,20 @@ stateDiagram-v2
   class Unravel unravel
   class Aperiodic aperiodic
   class Leader0 leader0
+
+  click Unravel href "https://unravel.finance"
+  click Aperiodic href "https://aperiodic.io"
+  click Leader0 href "https://leader0.com"
 {{< /mermaid >}}
 
 _(Ok, I hope you didn't expect a graph, and I surprised you!)_
 
 I have a more formal intro I'll copy over from my Linkedin. I know it's a horrible place, but in my field, there's no other option. I mostly post on quant finance related content, no AI slop, but some promotion of our data products: [Add me there](https://www.linkedin.com/in/almostintuitive/)
 
-*I'm a quant portfolio manager / researcher / engineer (ex-CTO, ex-poker pro) / exited entrepreneur. But unlike what the previous sentence, I consider myself actually low-key & humble.*
-*[Unravel](https://unravel.finance) builds cross-sectional alpha factors and portfolios for digital assets. [Aperiodic](https://aperiodic.io) is a real time intelligence platform for crypto. [leader0](https://leader0.com) is the open-source leaderless message broker we first wrote to handle Aperiodic's own market data.*
+*I'm a co-founder, engineer, quant researcher, exited founder. Despite what that first sentence suggests, I consider myself fairly low-key and humble.*
 
-*Previously, I co-founded Drops, the language learning app, where most of the time, I wore the CTO then CRO / data hat.
-We sold it to Kahoot in 2020, after bootstrapping the company to 25 million users.
-I developed and designed complex infrastructure, silly games and I have had the fortune to work with great people. If you ask me, functional programming should be considered a competitive advantage.*
+*Most of my work sits at the intersection of distributed systems, streaming data, and quantitative research. At [Aperiodic](https://aperiodic.io), we've built a real-time data platform to ingest and process millions of messages per second.*
+
+*Previously, I co-founded Drops, a language learning app we bootstrapped to 25 million users before selling to Kahoot! in 2020. Along the way, I wore the CTO, CRO, and data hats—designing the scalable infrastructure and data pipelines behind the product.*
+
+*Over the years, I've built distributed infrastructure, streaming pipelines, and silly games, and had the good fortune to work with great people. If you ask me, functional programming should be considered a competitive advantage—especially when dealing with state, concurrency, and data at scale.*
