@@ -12,6 +12,8 @@
 <section class="markets"><h2><a href="/docs/quant/">Markets</a> and <a href="/docs/data/">data</a></h2>{{ partial "posts.html" $markets.ByDate.Reverse }}</section>
 </div>
 {{ partial "archive.html" . }}
-<div class="past">{{ .Content }}</div>
+<p class="past">{{ .Params.now | markdownify }}</p>
+<div class="about">{{ .Content }}</div>
 </main>
 {{ end }}
+{{ define "head" }}<script src="/graph.js" defer></script>{{ end }}

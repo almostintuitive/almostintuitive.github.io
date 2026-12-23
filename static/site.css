@@ -49,6 +49,17 @@ a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.fold svg{transition:none}}
 .past{padding:120px var(--pad);font-size:clamp(26px,3vw,46px);line-height:1.16;letter-spacing:-.025em;font-weight:600;max-width:24em}
 
+.about{padding:0 var(--pad) 72px;font-size:20px;line-height:1.55}
+.about>*{max-width:36em}.about>*+*{margin-top:1.1em}
+.about h2{font-size:32px;margin-top:1.8em}.about>h2:first-child{margin-top:0}
+.about .graph{max-width:none;margin:48px calc(var(--pad)*-1);padding:48px var(--pad);background:#fff;overflow-x:auto;min-height:420px}
+.graph pre{margin:0;visibility:hidden}.graph pre[data-processed]{visibility:visible}
+.graph svg{display:block;max-width:100%;height:auto;margin:0 auto}
+@media(min-width:1100px){
+.about{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(29,auto) 1fr;column-gap:var(--pad);padding-bottom:0;margin-bottom:0}
+.about>*{grid-column:1}.about .graph{grid-column:2;grid-row:1/span 30;margin:0 calc(var(--pad)*-1) 0 0}
+}
+
 .lead{min-height:min(68vh,620px);display:grid}
 .lead .txt{width:min(60%,900px);justify-content:space-between;gap:72px}
 .lead h1{font-size:clamp(38px,4.6vw,76px);line-height:1;letter-spacing:-.04em;overflow-wrap:break-word}
@@ -80,7 +91,7 @@ footer canvas{height:clamp(150px,22vw,340px)}
 :root{--pad:20px}
 .hero{height:auto;min-height:0}.hero canvas{position:relative;height:96vw}.hero .txt{width:auto;height:auto;padding-top:0}
 .faces{grid-template-columns:1fr}.faces section{padding-block:40px;min-height:0}
-.past{padding-block:72px}
+.past{padding-block:72px}.about .graph{padding-inline:12px}
 .lead{display:block;min-height:0}.lead canvas{position:relative;height:46vw}.lead .txt{width:auto;height:auto;gap:40px;padding-top:24px}
 article{padding-block:48px 64px;font-size:18px}article h1,article h2{font-size:28px}article blockquote{font-size:23px}article pre{padding:18px;font-size:16px}
 aside .posts,.index .posts,.fold .posts{grid-template-columns:1fr}.fold summary{gap:14px;padding-block:28px}.fold h2{font-size:22px}.latest{padding-block:48px 52px;font-size:18px}aside{padding-top:48px}.index{padding-block:40px 56px}.index .posts li{font-size:20px}
