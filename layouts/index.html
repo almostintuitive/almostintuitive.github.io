@@ -1,0 +1,14 @@
+{{ define "main" }}
+<header class="hero">
+<canvas data-kepler="hero" aria-hidden="true"></canvas>
+<div class="txt"><h1>{{ .Title }}</h1><p>{{ .Params.intro | markdownify }}</p></div>
+</header>
+<main>
+{{ partial "newsletter.html" . }}
+{{ with site.GetPage "/docs/technical" }}<section class="thoughts software"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>{{ partial "posts.html" .RegularPages.ByDate.Reverse }}</section>{{ end }}
+{{ partial "archive.html" . }}
+<p class="past">{{ .Params.now | markdownify }}</p>
+<div class="about">{{ .Content }}</div>
+</main>
+{{ end }}
+{{ define "head" }}<script src="/graph.js" defer></script>{{ end }}

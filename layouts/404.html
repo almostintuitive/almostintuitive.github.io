@@ -1,0 +1,16 @@
+{{ define "main" }}
+<header class="lead">
+<canvas data-kepler="lead" aria-hidden="true"></canvas>
+<div class="txt"><nav><a href="/">{{ site.Title }}</a></nav><div><h1>This page doesn’t exist</h1><p><a href="/docs/">See all writing</a></p></div></div>
+</header>
+{{ end }}
+{{ define "head" }}
+<script>
+// /letthemcrash/<post> forwards to Substack, for posts published since the last build.
+// Always the newsletter's own domain, so this can't be used to send people elsewhere.
+{
+  const m = location.pathname.match(/^\/letthemcrash(?:\/(?:p\/)?([\w-]*))?\/?$/i);
+  if (m) location.replace('https://letthemcrash.substack.com/' + (m[1] ? 'p/' + m[1] : '') + location.search + location.hash);
+}
+</script>
+{{ end }}

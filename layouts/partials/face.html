@@ -1,0 +1,3 @@
+{{- /* Which face of the cube a page belongs to; sets its colour. */ -}}
+{{- $p := .RelPermalink -}}
+{{- if in $p "/docs/technical/" }}software{{ else if in $p "/docs/archived-posts/" }}archive{{ else if or (in $p "/docs/quant/") (in $p "/docs/data/") }}markets{{ else }}sky{{ end -}}

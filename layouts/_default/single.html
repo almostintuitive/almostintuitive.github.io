@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- /* Posts write their own title as a leading h1. Lift it into the header, once. */ -}}
+{{- $body := trim .Content "\n " }}
+{{- $title := .Title }}
+{{- $h1 := findRE "^<h1[^>]*>(.|\\n)*?</h1>" $body 1 }}
+{{- with $h1 }}{{ $title = index . 0 | replaceRE "</?h1[^>]*>" "" }}{{ $body = strings.TrimPrefix (index . 0) $body }}{{ end }}
+<header class="lead">
+<canvas data-kepler="lead" aria-hidden="true"></canvas>
+<div class="txt">{{ partial "top.html" . }}<div><h1>{{ $title | safeHTML }}</h1><p><time>{{ with findRE "^\\d{4}" .Title }}{{ index . 0 }}{{ else }}{{ .Date.Format "January 2006" }}{{ end }}</time></p></div></div>
+</header>
+<main>
+<article>{{ $body | safeHTML }}</article>
+{{- with .Parent }}{{ $more := where .RegularPages "Permalink" "ne" $.Permalink }}{{ with $more }}
+<aside><h2>More from {{ if eq $.Parent.Title "From the archive" }}the archive{{ else }}{{ lower $.Parent.Title }}{{ end }}</h2>{{ partial "posts.html" (first 4 .ByDate.Reverse) }}</aside>
+{{- end }}{{ end }}
+</main>
+{{ end }}

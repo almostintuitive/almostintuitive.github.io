@@ -1,7 +1,4 @@
 ---
-title: "Technical"
-bookCollapseSection: true
+title: "Random thoughts"
 weight: 100
 ---
-
-# Technical

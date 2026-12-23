@@ -1,0 +1,2 @@
+{{- /* Listing title without the "2016 - " and "Concept: " prefixes kept in front matter. */ -}}
+{{- .Title | replaceRE "^(\\d{4} - |Concepts?: )" "" | safeHTML -}}
